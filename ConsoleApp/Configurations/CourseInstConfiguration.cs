@@ -17,16 +17,22 @@ namespace ConsoleApp.Configurations
 
             builder.HasKey(ci => new { ci.InstId, ci.CourseId });
 
-            builder.Property(ci => ci.InstId)
-                   .HasColumnName("inst_ID");
+            builder.Property(ci => ci.InstId).HasColumnName("inst_ID");
+            builder.Property(ci => ci.CourseId).HasColumnName("Course_ID");
+            builder.Property(ci => ci.Evaluate).HasColumnName("evaluate").HasMaxLength(50);
 
-            builder.Property(ci => ci.CourseId)
-                   .HasColumnName("Course_ID");
+            
+            builder.HasOne(ci => ci.Instructor)
+                   .WithMany(i => i.CourseInsts)
+                   .HasForeignKey(ci => ci.InstId)
+                   .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(ci => ci.Evaluate)
-                   .HasColumnName("evaluate")
-                   .HasMaxLength(50);
+            builder.HasOne(ci => ci.Course)
+                   .WithMany(c => c.CourseInsts)
+                   .HasForeignKey(ci => ci.CourseId)
+                   .OnDelete(DeleteBehavior.Cascade);
         }
     }
+
 
 }

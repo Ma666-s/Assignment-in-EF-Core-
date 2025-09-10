@@ -14,16 +14,9 @@ namespace ConsoleApp.Configurations
         public void Configure(EntityTypeBuilder<Topic> builder)
         {
             builder.ToTable("Topic");
-
             builder.HasKey(t => t.TopicId);
-
-            builder.Property(t => t.TopicId)
-                   .HasColumnName("ID");
-
-            builder.Property(t => t.Name)
-                   .HasColumnName("Name")
-                   .HasMaxLength(100)
-                   .IsRequired();
+            builder.Property(t => t.TopicId).HasColumnName("ID");
+            builder.Property(t => t.Name).HasColumnName("Name").HasMaxLength(100).IsRequired();
         }
     }
 

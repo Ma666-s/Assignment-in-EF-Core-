@@ -14,33 +14,13 @@ namespace ConsoleApp.Configurations
         public void Configure(EntityTypeBuilder<Instructor> builder)
         {
             builder.ToTable("Instructor");
-
             builder.HasKey(i => i.InstructorId);
-
-            builder.Property(i => i.InstructorId)
-                   .HasColumnName("ID");
-
-            builder.Property(i => i.Name)
-                   .HasColumnName("Name")
-                   .HasMaxLength(100)
-                   .IsRequired();
-
-            builder.Property(i => i.Salary)
-                   .HasColumnName("Salary");
-
-            builder.Property(i => i.Address)
-                   .HasColumnName("Adress") // typo in DB
-                   .HasMaxLength(200);
-
-            builder.Property(i => i.HourRateBonus)
-                   .HasColumnName("HourRateBouns");
-
-            builder.Property(i => i.DeptId)
-                   .HasColumnName("Dept_ID");
-
-            builder.HasOne(i => i.CourseInst)
-              .WithOne(ci => ci.Instructor)
-              .HasForeignKey<CourseInst>(ci => ci.InstId);
+            builder.Property(i => i.InstructorId).HasColumnName("ID");
+            builder.Property(i => i.Name).HasColumnName("Name").HasMaxLength(100).IsRequired();
+            builder.Property(i => i.Salary).HasColumnName("Salary");
+            builder.Property(i => i.Address).HasColumnName("Adress").HasMaxLength(200);
+            builder.Property(i => i.HourRateBonus).HasColumnName("HourRateBouns");
+            builder.Property(i => i.DeptId).HasColumnName("Dept_ID");
         }
     }
 

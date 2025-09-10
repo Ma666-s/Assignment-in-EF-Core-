@@ -10,16 +10,14 @@ namespace ConsoleApp.Models
 {
     public class Department
     {
- 
         public int DepartmentId { get; set; }
-
-
         public string Name { get; set; }
 
-
-        public int InsId { get; set; }
-
-        public DateTime HiringDate { get; set; }
+        public int? InsId { get; set; }
         public Instructor Head { get; set; }
+
+        public ICollection<Student> Students { get; set; } = new HashSet<Student>();
+        public ICollection<Instructor> Instructors { get; set; } = new HashSet<Instructor>();
     }
+
 }

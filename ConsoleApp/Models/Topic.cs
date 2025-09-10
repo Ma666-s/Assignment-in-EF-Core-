@@ -12,6 +12,8 @@ namespace ConsoleApp.Models
     {
         public int TopicId { get; set; }
         public string Name { get; set; }
-        public Course Course { get; set; }
+
+        public ICollection<Course> Courses { get; set; } = new HashSet<Course>();
     }
+
 }

@@ -14,18 +14,18 @@ namespace ConsoleApp.Configurations
         public void Configure(EntityTypeBuilder<StudCourse> builder)
         {
             builder.ToTable("Stud_Course");
-
             builder.HasKey(sc => new { sc.StudId, sc.CourseId });
+            builder.Property(sc => sc.StudId).HasColumnName("stud_ID");
+            builder.Property(sc => sc.CourseId).HasColumnName("Course_ID");
+            builder.Property(sc => sc.Grade).HasColumnName("Grade").HasMaxLength(10);
 
-            builder.Property(sc => sc.StudId)
-                   .HasColumnName("stud_ID");
+            builder.HasOne(sc => sc.Student)
+                   .WithMany(s => s.StudCourses)
+                   .HasForeignKey(sc => sc.StudId);
 
-            builder.Property(sc => sc.CourseId)
-                   .HasColumnName("Course_ID");
-
-            builder.Property(sc => sc.Grade)
-                   .HasColumnName("Grade")
-                   .HasMaxLength(10);
+            builder.HasOne(sc => sc.Course)
+                   .WithMany(c => c.StudCourses)
+                   .HasForeignKey(sc => sc.CourseId);
         }
     }
 

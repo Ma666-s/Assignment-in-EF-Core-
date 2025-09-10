@@ -10,15 +10,13 @@ namespace ConsoleApp.Models
 {
     public class CourseInst
     {
-        public int CourseInstId { get; set; } 
-
-        public int InstId { get; set; }
-
-        public int CourseId { get; set; }
-
-        public string Evaluate { get; set; }
-        public Instructor Instructor { get; set; }
+        public int InstId { get; set; }        
+        public int CourseId { get; set; }      
+        public string? Evaluate { get; set; }
 
         
+        public Instructor? Instructor { get; set; }
+        public Course? Course { get; set; }
     }
+
 }

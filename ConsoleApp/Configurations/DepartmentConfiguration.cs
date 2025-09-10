@@ -14,26 +14,18 @@ namespace ConsoleApp.Configurations
         public void Configure(EntityTypeBuilder<Department> builder)
         {
             builder.ToTable("Department");
-
             builder.HasKey(d => d.DepartmentId);
+            builder.Property(d => d.DepartmentId).HasColumnName("ID");
+            builder.Property(d => d.Name).HasColumnName("Name").HasMaxLength(100).IsRequired();
+            builder.Property(d => d.InsId).HasColumnName("Ins_ID");
 
-            builder.Property(d => d.DepartmentId)
-                   .HasColumnName("ID");
-
-            builder.Property(d => d.Name)
-                   .HasColumnName("Name")
-                   .HasMaxLength(100)
-                   .IsRequired();
-
-            builder.Property(d => d.InsId)
-                   .HasColumnName("Ins_ID");
-
-            builder.Property(d => d.HiringDate)
-                   .HasColumnName("HiringDate");
+            builder.HasMany(d => d.Instructors)
+                   .WithOne(i => i.Department)
+                   .HasForeignKey(i => i.DeptId);
 
             builder.HasOne(d => d.Head)
-              .WithOne(i => i.Department)
-              .HasForeignKey<Department>(d => d.InsId);
+                   .WithOne(i => i.DepartmentHeaded)
+                   .HasForeignKey<Department>(d => d.InsId);
         }
     }
 
